@@ -21,7 +21,7 @@ Inspect the closest existing registry before editing. Useful patterns:
 - Builder elements: `backend/src/baserow/contrib/builder/elements/registries.py`
 - Services: `backend/src/baserow/core/services/registries.py`
 - Frontend registry: `web-frontend/modules/core/registry.js`
-- Registrations usually live in an app `apps.py`, module `plugin.js`, or package `config.py`
+- Registrations usually live in an app `apps.py` or module `plugin.js`
 
 Useful searches:
 
@@ -135,7 +135,7 @@ Use `EasyImportExportMixin` for model-backed types with direct property serializ
 - `parent_property_name`: the parent relation to set during import.
 - `id_mapping_name`: optional mapping key to populate.
 - `model_class`: the model class to create.
-- `sensitive_fields`: fields omitted when `exclude_sensitive_data` is enabled. Integration and user source updates also keep these fields out of the undo action log. Neither hides a field from API responses.
+- `sensitive_fields`: fields omitted when `exclude_sensitive_data` is enabled. User source updates also keep these fields out of the undo action log; integration updates do so only when the type declares no `secret_fields`. Neither hides a field from API responses.
 
 Override `serialize_property`, `deserialize_property`, or `create_instance_from_serialized` for file handling, ID remapping, compatibility, or custom creation.
 
@@ -149,9 +149,9 @@ Credentials on an `IntegrationType` (passwords, tokens, API keys) must be write-
 
 ```python
 class SMTPIntegrationType(IntegrationType):
-    sensitive_fields = ["host", "port", "use_tls", "username", "password"]
+    sensitive_fields = ["host", "port", "use_tls", "use_ssl", "username", "password"]
     secret_fields = ["password"]
-    secret_field_dependencies = {"password": ["host", "port", "use_tls"]}
+    secret_field_dependencies = {"password": ["host", "port", "use_tls", "use_ssl"]}
 ```
 
 `DataSyncType.secret_field_dependencies` is the equivalent for data syncs.

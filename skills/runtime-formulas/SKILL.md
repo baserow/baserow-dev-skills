@@ -66,7 +66,7 @@ Important behavior:
 - Raw mode returns the raw formula string without parsing or executing it.
 - Simple and advanced modes are parsed and validated.
 - `FormulaSerializerField` requires `context["application_type"]` unless the
-  formula is blank or raw, because it needs the application data provider registry
+  formula is blank or raw, or the field is given a `data_provider_type_registry`, because it needs the application data provider registry
   to validate `get(...)` calls.
 
 ## Runtime Formula Execution
@@ -167,10 +167,10 @@ Registration points:
 Follow existing provider patterns:
 
 - Data source and previous node providers load a service/node, dispatch or read
-  stored results, call `service.get_type().prepare_value_path(...)`, then read
-  with `get_value_at_path(...)`.
-- List-returning services consume the next path segment as the row/item selector
-  before preparing the remaining value path.
+  stored results, then read with `service.get_type().get_result_value(...)`,
+  which calls `prepare_value_path(...)` and `get_value_at_path(...)`.
+- For list-returning services, `get_result_value()` consumes the next path segment
+  as the row/item selector before preparing the remaining value path.
 - Providers that reference IDs must implement `import_path()` so copied builders,
   automations, templates, and imports point at the new IDs.
 - Providers should raise `InvalidRuntimeFormula` or `InvalidFormulaContext` when
@@ -320,7 +320,7 @@ Frontend areas to inspect:
 Useful commands:
 
 - `just b test tests/path/to/test.py`
-- `just f yarn test:core web-frontend/test/unit/path/to/test.spec.js`
+- `just f yarn test:core test/unit/path/to/test.spec.js`
 - `just f test`
 
 Minimum validation before finishing:

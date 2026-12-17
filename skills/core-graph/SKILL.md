@@ -49,7 +49,7 @@ In the Automation Builder, it is used to manage and traverse the relationship be
 - Points in automation builder can have one or more edges. They can be found by fetching the service, and calling `get_edges`. For example:
     - `node1` is an `AutomationNode`.
     - `service1 = node1.service.specific.get_type()` gives me `node1`'s service type.
-    - `service1.get_edges()` returns a dictionary defining the edges between my nodes.
+    - `service1.get_edges(node1.service.specific)` returns a dictionary defining the edges between my nodes.
     - Most node services `get_edges` calls will return `{"": {"label": ""}}`. This represents a straight traversal without an edge name — the outer dictionary key of `""` is the default-edge convention (see Core abstractions). The `label` in the inner dictionary is a user-configured label they can see in the UI.
     - The `CoreRouterServiceType` however will return a UUID for the outer dictionary key, for each edge the user has configured, and a default edge (which is the fallback). E.g.
         - `{"condition1Uuid": {"label": "Condition1"}, "condition2Uuid": {"label": "Condition2"}, "": {"label": "Default fallback"}}`

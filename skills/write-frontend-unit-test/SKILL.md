@@ -130,7 +130,7 @@ Don't assert internals, always assert visible result in the DOM. For instance do
 use
 
 ```js
-expect(wrapper.vm.values.use_instance_smtp_settings).toBe(false) # BAD
+expect(wrapper.vm.values.use_instance_smtp_settings).toBe(false) // BAD
 ```
 
 Don't directly use vm properties.

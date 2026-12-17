@@ -81,7 +81,7 @@ nearest existing base class instead of filling in scope names manually.
 
 1. Create or update a `PermissionManagerType` subclass near the feature owner.
 2. Keep the `type` string stable once persisted or exposed to the frontend.
-3. Implement `check_multiple_permissions(self, check, workspace=None, include_trash=False)`.
+3. Implement `check_multiple_permissions(self, checks, workspace=None, include_trash=False)`.
 4. Implement `get_permissions_object(self, actor, workspace=None)` if the frontend
    must make matching permission decisions without another backend request.
 5. Implement `filter_queryset(self, actor, operation_name, queryset, workspace=None)`
@@ -98,7 +98,7 @@ aligned.
 
 ### Checking permissions in backend code
 
-Use `CoreHandler().check_permission(actor, operation_name, context=..., workspace=...)`.
+Use `CoreHandler().check_permissions(actor, operation_name, context=..., workspace=...)`.
 It returns `True` or raises `PermissionException`.
 
 Use `CoreHandler().filter_queryset(actor, operation_name, queryset, workspace=...)`
@@ -119,7 +119,7 @@ manager when UI code needs to evaluate the same rule locally.
 4. Return `true` to allow, `false` to deny, and `null`/`undefined` to pass through,
    matching the existing frontend convention in nearby managers.
 5. Register it in the module `plugin.js` with
-   `app.$registry.register('permissionManager', new MyPermissionManagerType(context))`.
+   `nuxtApp.$registry.register('permissionManager', new MyPermissionManagerType(context))`.
 6. Update `$hasPermission(operation, context, workspaceId)` call sites only when
    the UI actually needs to hide, disable, or branch on the new behavior.
 
@@ -137,7 +137,7 @@ For backend changes, prefer focused pytest tests near the manager or feature:
 Use `@override_settings(PERMISSION_MANAGERS=[...])` when the tested decision
 depends on manager order or enablement. Use the registry fixtures from
 `backend/src/baserow/test_utils/pytest_conftest.py` when tests need temporary
-operation or permission manager registrations.
+permission manager registrations.
 
 For frontend changes, use the frontend unit test skill and inspect existing tests
 around registry setup, permission manager classes, or UI components calling

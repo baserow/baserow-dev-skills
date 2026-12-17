@@ -44,7 +44,7 @@ Useful searches:
 - `grep -RInE "element_type_registry.register" backend/src/baserow/contrib/builder/apps.py enterprise/backend/src/baserow_enterprise/apps.py`
 - `grep -RInE "class .*ElementType extends" web-frontend/modules/builder/elementTypes.js enterprise/web-frontend/modules/baserow_enterprise/builder/elementTypes.js`
 - `grep -RInE "\\$registry.register\\('element'" web-frontend/modules/builder/plugin.js enterprise/web-frontend/modules/baserow_enterprise/plugin.js`
-- `grep -RInE "\"elementType\\." web-frontend/modules/builder/locales/en.json enterprise/web-frontend/modules/baserow_enterprise/locales/en.json`
+- `grep -RInE "\"elementType\": \\{" web-frontend/modules/builder/locales/en.json enterprise/web-frontend/modules/baserow_enterprise/locales/en.json`
 
 ## Backend Checklist
 
@@ -129,11 +129,11 @@ Match existing Vue 3 semantics. If a file contains JSX, use `.jsx` or `.tsx`.
 Check these hooks before inventing new behavior:
 
 - Placement and child restrictions: backend `validate_position` and
-  `validate_position_as_child` on `ElementType`, frontend
-  `isDisallowedReason`, `child_types_allowed`, and container mixins.
+  `validate_position_as_child` on `ElementType`, `child_types_allowed` on
+  container types, frontend `isDisallowedReason` and container mixins.
 - Form elements: backend `FormElementTypeMixin` or `InputElementType`; frontend
   `FormElementType`, `formElement`, `formElementForm`, `formDataType`, `isValid`,
-  `getError`, and `isInError`.
+  `getErrorMessage`, and `isInError`.
 - Collection elements: backend `CollectionElementTypeMixin` or
   `CollectionElementWithFieldsTypeMixin`; frontend `CollectionElementTypeMixin`,
   `collectionElement`, `collectionElementForm`, `schema_property`, fields, sorting,
@@ -167,7 +167,7 @@ Useful validation commands:
 
 - `just b test tests/baserow/contrib/builder/elements/test_element_types.py`
 - `just b test tests/baserow/contrib/builder/api/elements/`
-- `just b test enterprise/backend/tests/baserow_enterprise_tests/builder/elements/test_element_types.py`
+- `just b test ../enterprise/backend/tests/baserow_enterprise_tests/builder/elements/test_element_types.py`
 - `just f yarn test:core --run test/unit/builder/elementTypes.spec.js`
 - `just f yarn test:core --run test/unit/builder/components/elements/components/<Element>.spec.js`
 - `just f yarn test:enterprise --run ../enterprise/web-frontend/test/unit/enterprise/builder/elementTypes.spec.js`

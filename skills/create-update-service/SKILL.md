@@ -258,7 +258,7 @@ Use `rg -n "<pattern>" <paths>` as a faster equivalent when `rg` is available.
 - `grep -RInE "WorkflowActionType|register\\('workflowAction'" web-frontend/modules/builder`
 - `grep -RInE "ActionNodeTypeMixin|TriggerNodeTypeMixin|register\\('node'" web-frontend/modules/automation`
 - `grep -RInE "getType\\(\\)" web-frontend/modules/integrations`
-- `grep -RInE "\"serviceType\\.|integrationType\\.\"" web-frontend/modules/integrations/locales/en.json`
+- `grep -RInE "\"(serviceType|integrationType)\": \\{" web-frontend/modules/integrations/locales/en.json`
 
 ## Guardrails
 

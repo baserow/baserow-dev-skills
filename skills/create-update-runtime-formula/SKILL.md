@@ -22,8 +22,8 @@ Note that both the backend and frontend define `parse_args()` and `parseArgs()` 
 
 There are some additional methods that control how the formula is rendered in the rich text formula editor, but most simple formulas shouldn't need to override them:
 - `toNode()`
-- `formulaComponentType()`
-- `formulaComponent()`
+- `formulaComponentType` (getter)
+- `formulaComponent` (getter)
 - `fromNodeToFormula()`
 
 ## Ensurers
@@ -46,7 +46,7 @@ Before creating a new ensurer, check whether an existing one already covers the 
 When introducing a new data type (e.g. `timedelta` / `Timedelta`), the existing `ensure_string()` and `ensure_integer()` ensurers may need to be updated to handle coercion of the new type into strings and integers.
 
 For example:
-- `ensure_string()` was updated to convert `timedelta` to a human-readable string like `"1 day"`
+- `ensure_string()` was updated to convert `timedelta` to its total seconds as a string, like `"86400"`
 - `ensure_integer()` was updated to convert `timedelta` to total seconds.
 
 ### Ensurer implementation conventions
@@ -112,7 +112,7 @@ The syntax is: `formula_runtime_function_registry.register(RuntimeFoo())`
 
 For new runtime formula types, tests should be added in `test_runtime_formula_types.py`. Notice that existing tests ensure that:
 - The `execute()` method returns the expected result.
-- The `validate_type_of_args()` correctly validates various possible inputs, and either returns `None` to indicate that the argument is allowed, or returns the same argument back to indicate it is an invalid argument.
+- The `validate_type_of_args()` correctly validates various possible inputs, and either returns an empty list to indicate that the argument is allowed, or returns a list of `(index, arg)` tuples to indicate invalid arguments.
 - The `validate_number_of_args()` method returns a bool where `True` indicates the number of arguments are valid, and `False` otherwise.
 - If the argument type's `get_error_message()` is overridden:
   - A relevant test for the argument type's method should be added to `test_argument_types.py`.
@@ -155,7 +155,7 @@ The `execute()` method should return the desired result of the runtime formula b
 
 This getter property corresponds to the backend's `args` property. It should return an array of argument types.
 
-If the argument type or length are dynamic or optional, `numArgs()`, `validateArgs()`, and `validateNumberOfArgs()` will likely also need to be implemented.
+If the argument type or length are dynamic or optional, the `numArgs` getter, `validateArgs()`, and `validateNumberOfArgs()` will likely also need to be implemented.
 
 As a general rule, prefer to use a more permissive argument type when possible. E.g. `RuntimeConcat` allows 2 or more arguments. Each argument is coerced to a string. This allows `concat()` to concatenate a mix of ints, floats, and strings to produce a result.
 
