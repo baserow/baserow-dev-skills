@@ -1,6 +1,6 @@
 ---
 name: write-e2e-test
-description: Write, update, debug, or run Baserow end-to-end tests in e2e-tests using Playwright, the repo's e2e fixtures, page objects, Docker stack, and just e2e commands.
+description: "Writes, updates, debugs or runs Baserow end-to-end tests in e2e-tests with Playwright, the repo's e2e fixtures, page objects, Docker stack and just e2e commands. Use when adding a *.spec.ts under e2e-tests/tests, a Playwright test is flaky or times out, a locator is not found, an e2e run fails in CI, or running the suite locally with just e2e."
 ---
 
 # Write Baserow E2E Tests

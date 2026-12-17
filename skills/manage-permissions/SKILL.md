@@ -1,6 +1,6 @@
 ---
 name: manage-permissions
-description: Create, edit, or debug Baserow permission operations and permission managers across backend and frontend, including OperationType, PermissionManagerType, PERMISSION_MANAGERS ordering, frontend permission managers, and permission tests.
+description: "Creates, edits, or debugs Baserow permission operations and permission managers across backend and frontend, including OperationType, PermissionManagerType, PERMISSION_MANAGERS ordering, frontend permission managers and $hasPermission, and permission tests. Use when adding a new operation for a new endpoint or action, a request fails with ERROR_PERMISSION_DENIED (401), PermissionDenied or PermissionException when it should not (or no error when it should), a button is hidden or shown for the wrong role, or a list endpoint returns objects the user should not see."
 ---
 
 # Manage Baserow Permissions

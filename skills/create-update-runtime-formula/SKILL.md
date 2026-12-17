@@ -1,6 +1,6 @@
 ---
 name: create-update-runtime-formula
-description: Create or update Baserow runtime formulas in `core/formula/runtime_formula_types.py`. Use when adding or updating a runtime formula.
+description: "Adds or changes a runtime formula function such as concat, round or now in core/formula/runtime_formula_types.py and the matching web-frontend/modules/core/runtimeFormulaTypes.js, including argument types, validator ensurers, registration and tests. Use when adding a new function to the builder or automation formula editor, changing how an existing runtime function validates or casts its arguments, or fixing a function that returns a different result in the backend and the frontend."
 ---
 
 # Create Or Update Runtime Formulas

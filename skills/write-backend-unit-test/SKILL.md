@@ -1,6 +1,6 @@
 ---
 name: write-backend-unit-test
-description: Write or update Baserow backend tests for core, premium, or enterprise code using pytest, Django, DRF APIClient, and the repo's shared fixture patterns.
+description: "Writes or updates Baserow backend tests for core, premium or enterprise code with pytest, pytest-django, the data_fixture and api_client fixtures, and the repo's existing test patterns. Use when adding or fixing a test under backend/tests, premium/backend/tests or enterprise/backend/tests, covering a handler, service, API view, signal or permission change with a regression test, a django_assert_num_queries count fails, or running a backend test file with just b test."
 ---
 
 # Write Baserow Backend Tests

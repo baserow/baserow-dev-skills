@@ -1,6 +1,6 @@
 ---
 name: runtime-formulas
-description: Explain, debug, or extend Baserow runtime formulas, including FormulaField/JSONFormulaField storage, FormulaSerializerField validation, runtime formula functions, backend and frontend data providers, formula context dispatch data, import/export path rewriting, and tests.
+description: "Explains, debugs, or extends how Baserow runtime formulas are stored, validated and resolved: FormulaField and JSONFormulaField storage, FormulaSerializerField validation, backend and frontend data providers, dispatch context data, and import/export path rewriting. Use when a get(\"provider.path\") formula in the builder or automation resolves to empty or the wrong value, adding a data provider or a formula-backed model or serializer field, changing the formula data explorer, or fixing formula paths after duplicating or importing an application."
 ---
 
 # Runtime Formulas

@@ -1,6 +1,6 @@
 ---
 name: baserow-registry
-description: Explain, create, update, or use Baserow registries across backend and frontend code, including Instance/Registry patterns, registration points, model-backed type registries, serializer/API URL/import-export helpers, and the registry mixins in baserow.core.registry.
+description: "Explains and changes Baserow's backend and frontend registries: Instance and Registry in baserow.core.registry, model-backed type registries, the registry mixins (serializers, API URLs, import/export, secret fields), and the frontend registry in web-frontend/modules/core/registry.js. Use when adding a new type to a registry (field type, view type, element type, service type, widget, workflow action, automation node), registering it in apps.py or plugin.js, getting \"The ... type ... does not exist.\" or InstanceTypeDoesNotExist, renaming a type with compat_type, or deciding which registry mixin a type needs."
 ---
 
 # Baserow Registry

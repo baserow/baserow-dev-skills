@@ -1,6 +1,6 @@
 ---
 name: write-frontend-unit-test
-description: Write or update Baserow frontend unit tests for core, premium, or enterprise code using the repo's existing Vitest, Nuxt, Vue Test Utils, TestApp, and snapshot patterns.
+description: "Writes or updates Baserow frontend unit tests for core, premium or enterprise code with Vitest, Vue Test Utils, mountSuspended, TestApp, MockServer and snapshots. Use when adding or fixing a *.spec.js under web-frontend/test, premium/web-frontend/test or enterprise/web-frontend/test, testing a Vue component, Vuex store or utility, a snapshot no longer matches, or running a spec with just f yarn test:core, test:premium or test:enterprise."
 ---
 
 # Write Baserow Frontend Unit Tests
