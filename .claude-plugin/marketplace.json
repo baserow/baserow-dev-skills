@@ -3,6 +3,9 @@
   "owner": {
     "name": "Baserow"
   },
+  "metadata": {
+    "description": "Baserow's agent skills for working in the Baserow monorepo."
+  },
   "plugins": [
     {
       "name": "baserow-dev",
