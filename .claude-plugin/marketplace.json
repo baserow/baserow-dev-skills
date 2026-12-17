@@ -1,0 +1,13 @@
+{
+  "name": "baserow-dev-skills",
+  "owner": {
+    "name": "Baserow"
+  },
+  "plugins": [
+    {
+      "name": "baserow-dev",
+      "source": "./",
+      "description": "Skills for working on the Baserow monorepo: registries, builder elements, services, runtime formulas, permissions, notifications, tests, profiling, changelog entries and PR review."
+    }
+  ]
+}
