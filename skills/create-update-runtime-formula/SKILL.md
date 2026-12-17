@@ -1,7 +1,6 @@
 ---
 name: create-update-runtime-formula
 description: Create or update Baserow runtime formulas in `core/formula/runtime_formula_types.py`. Use when adding or updating a runtime formula.
-version: 1.0.0
 ---
 
 # Create Or Update Runtime Formulas

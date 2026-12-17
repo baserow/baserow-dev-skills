@@ -1,7 +1,6 @@
 ---
 name: add-update-builder-element-type
 description: Add or update a Baserow Application Builder element type across backend models, backend ElementType registration, frontend element registry/components/forms/icons/translations, migrations, and targeted tests. Use when creating or changing an element shown in the builder add-element modal, page preview, public page rendering, form elements, collection elements, container elements, or enterprise-only builder elements.
-version: 1.0.0
 ---
 
 # Add Or Update Builder Element Type
