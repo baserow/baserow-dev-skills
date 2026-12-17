@@ -32,8 +32,8 @@ or state-compatibility references as well when their triggers apply.
 - Resolve the authoritative resource first, then derive workspace/parent ids and
   permissions from it. Resource ids belong in URL paths. Preserve the endpoint's
   established missing-resource and permission-denied contract: the shared
-  [`map_exceptions`](../../../../backend/src/baserow/api/decorators.py) mapping uses
-  [`ERROR_PERMISSION_DENIED`](../../../../backend/src/baserow/api/errors.py) (401)
+  `map_exceptions` mapping (`backend/src/baserow/api/decorators.py`) uses
+  `ERROR_PERMISSION_DENIED` (`backend/src/baserow/api/errors.py`, 401)
   for `PermissionException`, while specific endpoints may deliberately use 404.
   Trace the actual exception mapping and tests before proposing a status change.
 - Return a typed domain result when the read shape differs from the model. Do not

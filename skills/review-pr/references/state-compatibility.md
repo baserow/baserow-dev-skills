@@ -63,7 +63,7 @@ ones carry the changed contract.
 ## Django zero-downtime migrations
 
 - The previous application version continues to read and write against the new
-  schema. Per [repository policy](../../../../AGENTS.md#good-practices), fields added
+  schema. Per repository policy (`AGENTS.md`, Good practices), fields added
   to an existing model must define
   `db_default` or accept `null`; a Python `default` alone does not protect old writers.
   Check that the chosen default/null meaning works for old and new code. Do not
@@ -74,19 +74,19 @@ ones carry the changed contract.
   connection (`schema_editor.connection.alias` for ORM `.using(...)`), rather than
   importing live models or assuming the default database. Check dependencies and
   any imported helpers remain valid when replaying the migration in a later release.
-  See [core 0120](../../../../backend/src/baserow/core/migrations/0120_add_ai_agent_provider_model_feature.py)
+  See core 0120 (`backend/src/baserow/core/migrations/0120_add_ai_agent_provider_model_feature.py`)
   for historical-model and database-alias handling.
 - Justify backfills with an existing-data scenario. Prefer set-based operations or
   bounded batches, preserve concurrent writes, and use database functions when
   defaults must be evaluated per row. Inspect fresh installs and upgrades from
   representative historical data; the
-  [core migration tests](../../../../backend/tests/baserow/core/migrations/test_core_migrations.py)
+  core migration tests (`backend/tests/baserow/core/migrations/test_core_migrations.py`)
   demonstrate forward/reverse checks against historical state.
 - Inspect emitted DDL for locks, table rewrites, scans, and transaction duration on
   populated tables. State-only changes and new empty tables need different evidence
   from changes to busy existing tables. Concurrent index operations must run outside
   an atomic transaction, with Django's model state matching the physical index; see
-  [database 0215](../../../../backend/src/baserow/contrib/database/migrations/0215_view_public_id_index.py)
+  database 0215 (`backend/src/baserow/contrib/database/migrations/0215_view_public_id_index.py`)
   for `atomic = False` and `SeparateDatabaseAndState`.
 - For non-atomic or long-running work, consider interruption after partial progress
   and verify retry behavior. `CREATE INDEX CONCURRENTLY IF NOT EXISTS` alone can skip
@@ -109,7 +109,7 @@ ones carry the changed contract.
   rows must wait for commit through `transaction.on_commit` or the established
   equivalent. A domain signal may run inside the transaction when its receiver
   defers the external effect, as in the
-  [Automation websocket receivers](../../../../backend/src/baserow/contrib/automation/workflows/ws/signals.py).
+  Automation websocket receivers (`backend/src/baserow/contrib/automation/workflows/ws/signals.py`).
 - Verify a successful commit produces the intended effect and that rollback after
   the mutation produces none. Include an inner savepoint or outer transaction when
   the changed path uses one. Observe the enqueue/broadcast boundary; merely asserting
