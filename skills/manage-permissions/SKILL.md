@@ -9,6 +9,8 @@ Use this skill when a task involves Baserow permissions: adding or editing an
 operation, changing backend permission decisions, adding a permission manager,
 updating frontend `$hasPermission` behavior, or debugging permission failures.
 
+For how registries, registration and the registry mixins work in general, see the baserow-registry skill.
+
 Start with `docs/technical/permissions-guide.md` when the task needs conceptual
 detail. This skill is the implementation checklist; the guide is the source for
 the full model and terminology.

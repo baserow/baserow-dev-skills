@@ -10,6 +10,8 @@ type. Builder elements usually have both backend and frontend representations, a
 many also need migrations, public rendering behavior, import/export behavior, and
 tests.
 
+For how registries, registration and the registry mixins work in general, see the baserow-registry skill.
+
 Prefer copying the nearest existing element with the same behavior:
 
 - Basic display element: `HeadingElement`, `TextElement`, `ImageElement`

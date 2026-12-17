@@ -7,6 +7,8 @@ description: Create or update a Baserow in-app notification for an event. Use wh
 
 Use this skill when a task is to add or update an in-app notification shown in Baserow's notification center.
 
+For how registries, registration and the registry mixins work in general, see the baserow-registry skill.
+
 Do not invent a new notification architecture. This repo already has established backend and frontend patterns. Start from the closest existing notification type in the same product area: core, database, builder, automation, integration, premium, or enterprise.
 
 ## First Step

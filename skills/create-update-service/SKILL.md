@@ -14,6 +14,8 @@ Use this skill when a task involves creating or updating a Baserow integration t
 - Dashboard data source
 - Plain integration-backed service
 
+For how registries, registration and the registry mixins work in general, see the baserow-registry skill.
+
 This repo already has the core patterns. Prefer copying an existing implementation close to the target behavior instead of inventing a new structure.
 
 Integrations and services are shared by the Application Builder, Dashboard, and Automation tools. The reusable service lives in `contrib/integrations`; product-specific objects usually wrap that service.

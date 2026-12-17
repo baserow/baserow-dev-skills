@@ -7,6 +7,8 @@ description: Create or update Baserow runtime formulas in `core/formula/runtime_
 
 Use this skill when a task involves creating or updating a Baserow runtime formula.
 
+For how formulas are stored, validated and resolved through data providers, use the runtime-formulas skill.
+
 Runtime formulas are used in the Application builder, Automation builder, and the AIField in the Database builder. Any changes made to runtime formulas must be compatible with all three parts of the codebase.
 
 The runtime formulas need to be implemented in both the backend and the frontend. In the backend, the runtime formulas are evaluated at runtime. In the frontend, the corresponding runtime formulas are used to validate correct syntax.

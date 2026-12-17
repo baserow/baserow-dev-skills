@@ -16,6 +16,8 @@ Automation, or another non-database-field surface. This includes:
 - Fixing formula import/export, duplication, or path migration bugs.
 - Debugging formulas that use `get("provider.path")`.
 
+To add or change a runtime formula function itself, use the create-update-runtime-formula skill.
+
 Runtime formulas are different from database formula fields. They use the shared
 formula parser and runtime functions, but their data comes from application
 context providers instead of table rows.
