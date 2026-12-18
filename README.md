@@ -15,7 +15,8 @@ relative to the monorepo root, and commands use its `just` recipes.
 | `baserow-backend` | manage-backend-layers, baserow-registry, manage-permissions, add-config-env-var, create-in-app-notification, silk-profiler |
 | `baserow-builder` | add-update-builder-element-type, builder-data-scopes, core-graph, create-update-service, runtime-formulas, create-update-runtime-formula |
 | `baserow-testing` | write-backend-unit-test, write-frontend-unit-test, write-e2e-test |
-| `baserow-workflow` | review-pr, create-changelog |
+| `baserow-workflow` | create-changelog |
+| `baserow-review` | review-pr |
 
 Builder skills point at `baserow-registry` for how registries work, so install
 `baserow-backend` alongside `baserow-builder`.
@@ -30,6 +31,7 @@ Add the marketplace once, then install the groups you want:
 /plugin install baserow-builder@baserow-dev-skills
 /plugin install baserow-testing@baserow-dev-skills
 /plugin install baserow-workflow@baserow-dev-skills
+/plugin install baserow-review@baserow-dev-skills
 ```
 
 Run `/reload-plugins` or restart Claude Code afterwards. Updates follow this

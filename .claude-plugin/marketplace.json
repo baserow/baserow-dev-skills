@@ -50,10 +50,18 @@
       "name": "baserow-workflow",
       "source": "./",
       "strict": false,
-      "description": "Workflow skills for Baserow contributors: reviewing pull requests and writing changelog entries.",
+      "description": "Workflow skills for Baserow contributors: writing changelog entries.",
       "skills": [
-        "./skills/review-pr",
         "./skills/create-changelog"
+      ]
+    },
+    {
+      "name": "baserow-review",
+      "source": "./",
+      "strict": false,
+      "description": "Review skills for the Baserow monorepo: reviewing pull requests, branches and diffs against their base.",
+      "skills": [
+        "./skills/review-pr"
       ]
     }
   ]
