@@ -8,9 +8,53 @@
   },
   "plugins": [
     {
-      "name": "baserow-dev",
+      "name": "baserow-backend",
       "source": "./",
-      "description": "Skills for working on the Baserow monorepo: registries, builder elements, services, runtime formulas, permissions, notifications, tests, profiling, changelog entries and PR review."
+      "strict": false,
+      "description": "Backend skills for the Baserow monorepo: model, handler, service, action and view layers, registries, permissions, config env vars, in-app notifications and profiling slow endpoints.",
+      "skills": [
+        "./skills/manage-backend-layers",
+        "./skills/baserow-registry",
+        "./skills/manage-permissions",
+        "./skills/add-config-env-var",
+        "./skills/create-in-app-notification",
+        "./skills/silk-profiler"
+      ]
+    },
+    {
+      "name": "baserow-builder",
+      "source": "./",
+      "strict": false,
+      "description": "Application Builder and Automations skills for the Baserow monorepo: element types, data scopes, the element and node graph, integrations and services, and runtime formulas.",
+      "skills": [
+        "./skills/add-update-builder-element-type",
+        "./skills/builder-data-scopes",
+        "./skills/core-graph",
+        "./skills/create-update-service",
+        "./skills/runtime-formulas",
+        "./skills/create-update-runtime-formula"
+      ]
+    },
+    {
+      "name": "baserow-testing",
+      "source": "./",
+      "strict": false,
+      "description": "Testing skills for the Baserow monorepo: backend pytest, frontend Vitest and Playwright end-to-end tests.",
+      "skills": [
+        "./skills/write-backend-unit-test",
+        "./skills/write-frontend-unit-test",
+        "./skills/write-e2e-test"
+      ]
+    },
+    {
+      "name": "baserow-workflow",
+      "source": "./",
+      "strict": false,
+      "description": "Workflow skills for Baserow contributors: reviewing pull requests and writing changelog entries.",
+      "skills": [
+        "./skills/review-pr",
+        "./skills/create-changelog"
+      ]
     }
   ]
 }
