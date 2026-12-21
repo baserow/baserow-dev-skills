@@ -18,8 +18,10 @@ relative to the monorepo root, and commands use its `just` recipes.
 | `baserow-workflow` | create-changelog |
 | `baserow-review` | review-pr |
 
-Builder skills point at `baserow-registry` for how registries work, so install
-`baserow-backend` alongside `baserow-builder`.
+Builder skills point at `baserow-registry` for how registries work, and
+`review-pr` links to `manage-backend-layers` and `silk-profiler`. Install
+`baserow-backend` alongside `baserow-builder` or `baserow-review`, and add
+those skills too when you install `review-pr` on its own.
 
 ## Install for Claude Code
 
@@ -51,14 +53,14 @@ Skills added this way do not auto-update; run `npx skills update -g`.
 Pick skills from a list:
 
 ```
-npx skills add baserow/baserow-dev-skills
+npx skills add baserow/baserow-dev-skills -a codex -a cursor
 ```
 
 Or name them, or take them all:
 
 ```
-npx skills add baserow/baserow-dev-skills --skill write-backend-unit-test --skill review-pr
-npx skills add baserow/baserow-dev-skills --skill '*'
+npx skills add baserow/baserow-dev-skills -a codex --skill write-backend-unit-test --skill review-pr
+npx skills add baserow/baserow-dev-skills -a codex --skill '*'
 ```
 
 `npx skills update` pulls the latest versions.
