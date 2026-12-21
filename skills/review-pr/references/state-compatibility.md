@@ -63,7 +63,7 @@ ones carry the changed contract.
 ## Django zero-downtime migrations
 
 - The previous application version continues to read and write against the new
-  schema. Per repository policy (`AGENTS.md`, Good practices), fields added
+  schema. Per repository policy (`backend/AGENTS.md`, Migrations), fields added
   to an existing model must define
   `db_default` or accept `null`; a Python `default` alone does not protect old writers.
   Check that the chosen default/null meaning works for old and new code. Do not

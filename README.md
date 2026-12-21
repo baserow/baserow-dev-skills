@@ -18,8 +18,10 @@ relative to the monorepo root, and commands use its `just` recipes.
 | `baserow-workflow` | create-changelog |
 | `baserow-review` | review-pr |
 
-Builder skills point at `baserow-registry` for how registries work, so install
-`baserow-backend` alongside `baserow-builder`.
+Builder skills point at `baserow-registry` for how registries work, and
+`review-pr` links to `manage-backend-layers` and `silk-profiler`. Install
+`baserow-backend` alongside `baserow-builder` or `baserow-review`, and add
+those skills too when you install `review-pr` on its own.
 
 ## Install for Claude Code
 
@@ -37,19 +39,28 @@ Add the marketplace once, then install the groups you want:
 Run `/reload-plugins` or restart Claude Code afterwards. Updates follow this
 repo's main branch.
 
+A plugin is the smallest unit Claude Code installs. To add a single skill
+instead, install it with `npx skills` into Claude's own skills folder:
+
+```
+npx skills add baserow/baserow-dev-skills -g -a claude-code --skill review-pr
+```
+
+Skills added this way do not auto-update; run `npx skills update -g`.
+
 ## Install for Codex, Cursor and other agents
 
 Pick skills from a list:
 
 ```
-npx skills add baserow/baserow-dev-skills
+npx skills add baserow/baserow-dev-skills -a codex -a cursor
 ```
 
 Or name them, or take them all:
 
 ```
-npx skills add baserow/baserow-dev-skills --skill write-backend-unit-test --skill review-pr
-npx skills add baserow/baserow-dev-skills --skill '*'
+npx skills add baserow/baserow-dev-skills -a codex --skill write-backend-unit-test --skill review-pr
+npx skills add baserow/baserow-dev-skills -a codex --skill '*'
 ```
 
 `npx skills update` pulls the latest versions.
