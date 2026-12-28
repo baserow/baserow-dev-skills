@@ -50,9 +50,10 @@
       "name": "baserow-workflow",
       "source": "./",
       "strict": false,
-      "description": "Workflow skills for Baserow contributors: writing changelog entries.",
+      "description": "Workflow skills for Baserow contributors: writing changelog entries and fixing security issues privately.",
       "skills": [
-        "./skills/create-changelog"
+        "./skills/create-changelog",
+        "./skills/fix-security-issue"
       ]
     },
     {
