@@ -2,7 +2,8 @@
 
 Agent skills for developing Baserow: adding registry types, builder elements,
 services, runtime formulas and permissions, writing backend, frontend and e2e
-tests, profiling slow endpoints, writing changelog entries and reviewing PRs.
+tests, profiling slow endpoints, writing changelog entries, fixing security
+issues and reviewing PRs.
 
 The skills assume the agent runs inside a checkout of the
 [Baserow monorepo](https://github.com/baserow/baserow). File paths in them are
@@ -15,7 +16,7 @@ relative to the monorepo root, and commands use its `just` recipes.
 | `baserow-backend` | manage-backend-layers, baserow-registry, manage-permissions, add-config-env-var, create-in-app-notification, silk-profiler |
 | `baserow-builder` | add-update-builder-element-type, builder-data-scopes, core-graph, create-update-service, runtime-formulas, create-update-runtime-formula |
 | `baserow-testing` | write-backend-unit-test, write-frontend-unit-test, write-e2e-test |
-| `baserow-workflow` | create-changelog |
+| `baserow-workflow` | create-changelog, fix-security-issue |
 | `baserow-review` | review-pr |
 
 Builder skills point at `baserow-registry` for how registries work, and
